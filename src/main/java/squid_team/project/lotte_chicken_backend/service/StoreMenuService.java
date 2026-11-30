@@ -5,8 +5,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import squid_team.project.lotte_chicken_backend.service.dto.menu.*;
 import squid_team.project.lotte_chicken_backend.service.mapper.menu.MenuServiceMapper;
-import squid_team.project.lotte_chicken_backend.service.provider.internal.menu.*;
-import squid_team.project.lotte_chicken_backend.service.processor.internal.menu.*;
+import squid_team.project.lotte_chicken_backend.service.processor.internal.IStoreMenuProcessor;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IStoreMenuProvider;
 
 import java.util.List;
 

@@ -8,6 +8,8 @@ import squid_team.project.lotte_chicken_backend.repository.model.menu.RecipeStat
 import squid_team.project.lotte_chicken_backend.service.dto.menu.MenuItemRecipeDto;
 import squid_team.project.lotte_chicken_backend.service.mapper.menu.MenuRecipeServiceMapper;
 import squid_team.project.lotte_chicken_backend.exception.ResourceNotFound;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuItemProvider;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuRecipeProvider;
 
 import java.time.LocalDateTime;
 

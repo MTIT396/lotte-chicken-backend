@@ -6,8 +6,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.*;
 import squid_team.project.lotte_chicken_backend.service.dto.menu.*;
 import squid_team.project.lotte_chicken_backend.service.mapper.menu.MenuServiceMapper;
-import squid_team.project.lotte_chicken_backend.service.provider.internal.menu.*;
-import squid_team.project.lotte_chicken_backend.service.processor.internal.menu.*;
+import squid_team.project.lotte_chicken_backend.service.processor.internal.IMenuItemProcessor;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuItemProvider;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuRecipeProvider;
 import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;
 
 @Service

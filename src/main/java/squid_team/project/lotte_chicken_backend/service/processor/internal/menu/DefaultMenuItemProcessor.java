@@ -6,7 +6,9 @@ import squid_team.project.lotte_chicken_backend.repository.menu.JpaMenuItemsRepo
 import squid_team.project.lotte_chicken_backend.repository.model.menu.*;
 import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;
 import squid_team.project.lotte_chicken_backend.service.dto.menu.MenuItemDto;
-import squid_team.project.lotte_chicken_backend.service.provider.internal.menu.*;
+import squid_team.project.lotte_chicken_backend.service.processor.internal.IMenuItemProcessor;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuCategoryProvider;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuItemProvider;
 import squid_team.project.lotte_chicken_backend.exception.DuplicateDataException;
 
 import java.util.Locale;

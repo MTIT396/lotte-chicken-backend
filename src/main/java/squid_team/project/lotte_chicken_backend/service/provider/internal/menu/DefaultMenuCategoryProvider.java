@@ -8,6 +8,7 @@ import squid_team.project.lotte_chicken_backend.repository.SearchSpecifications;
 import squid_team.project.lotte_chicken_backend.repository.model.menu.JpaMenuCategory;
 import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;
 import squid_team.project.lotte_chicken_backend.exception.ResourceNotFound;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuCategoryProvider;
 
 import java.util.Map;
 

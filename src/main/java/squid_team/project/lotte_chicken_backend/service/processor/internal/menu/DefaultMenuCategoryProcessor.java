@@ -6,7 +6,8 @@ import squid_team.project.lotte_chicken_backend.repository.menu.JpaMenuCategorie
 import squid_team.project.lotte_chicken_backend.repository.model.menu.JpaMenuCategory;
 import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;
 import squid_team.project.lotte_chicken_backend.service.dto.menu.MenuCategoryDto;
-import squid_team.project.lotte_chicken_backend.service.provider.internal.menu.IMenuCategoryProvider;
+import squid_team.project.lotte_chicken_backend.service.processor.internal.IMenuCategoryProcessor;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuCategoryProvider;
 
 @Component
 @RequiredArgsConstructor

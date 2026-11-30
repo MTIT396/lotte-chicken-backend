@@ -9,6 +9,7 @@ import squid_team.project.lotte_chicken_backend.repository.model.menu.JpaMenuIte
 import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;
 import squid_team.project.lotte_chicken_backend.exception.ResourceNotFound;
 import org.springframework.data.jpa.domain.Specification;
+import squid_team.project.lotte_chicken_backend.service.provider.internal.IMenuItemProvider;
 
 import java.util.Map;
 

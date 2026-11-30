@@ -1,4 +1,4 @@
-package squid_team.project.lotte_chicken_backend.service.processor.internal.menu;
+package squid_team.project.lotte_chicken_backend.service.processor.internal;
 
 import squid_team.project.lotte_chicken_backend.repository.model.menu.JpaMenuItem;
 import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;

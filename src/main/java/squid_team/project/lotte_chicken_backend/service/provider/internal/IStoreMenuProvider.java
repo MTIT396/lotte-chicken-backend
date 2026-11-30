@@ -1,4 +1,4 @@
-package squid_team.project.lotte_chicken_backend.service.provider.internal.menu;
+package squid_team.project.lotte_chicken_backend.service.provider.internal;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package squid_team.project.lotte_chicken_backend.service.provider.internal.menu;
+package squid_team.project.lotte_chicken_backend.service.provider.internal;
 
 import squid_team.project.lotte_chicken_backend.service.dto.menu.MenuItemRecipeDto;
 
