@@ -19,6 +19,9 @@ import squid_team.project.lotte_chicken_backend.exception.AuthenticationFailedEx
 import squid_team.project.lotte_chicken_backend.service.EmployeeService;
 import squid_team.project.lotte_chicken_backend.config.ApiDocumentationPaths;
 import squid_team.project.lotte_chicken_backend.service.dto.employee.EmployeeDto;
+import squid_team.project.lotte_chicken_backend.repository.JpaStoresRepository;
+import squid_team.project.lotte_chicken_backend.repository.model.enumeration.EmployeeStatus;
+import squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus;
 import squid_team.project.lotte_chicken_backend.util.JwtUtil;
 import tools.jackson.databind.ObjectMapper;
 
@@ -41,6 +44,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private final JwtUtil jwtUtil;
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final EmployeeService employeeService;
+    private final JpaStoresRepository stores;
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
@@ -110,6 +114,9 @@ public class JwtFilter extends OncePerRequestFilter {
             }
 
             EmployeeDto user = userOptional.get();
+            if (user.getStatus() != EmployeeStatus.ACTIVE
+                    || stores.findById(user.getStoreId()).filter(s -> s.getStatus() == GeneralStatus.ACTIVE).isEmpty())
+                throw new AuthenticationFailedException("Employee or store is not active");
 
             //            if (requestUri.startsWith("/api/admin") && !Tier.ADMIN.name().equals(user.getTier().name())) {
 //                throw new AuthenticationFailedException("You don't have permission to access this endpoint");

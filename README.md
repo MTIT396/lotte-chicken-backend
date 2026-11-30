@@ -42,7 +42,7 @@ COMMIT;
 
 Chi nhánh của employee đó cũng phải ACTIVE. API không mở công khai để tự tạo quản trị viên.
 
-Role, Permission và Employee Role yêu cầu đồng thời role ADMIN và permission tương ứng. ADMIN không tự động bỏ qua kiểm tra permission. Nhân viên thông thường không thể tự gán role hoặc sửa permission, kể cả khi chỉ được cấp EMPLOYEE_ROLE_UPDATE. Store/Employee CRUD yêu cầu permission tương ứng.
+Role, Permission và Employee Role yêu cầu đồng thời role ACTIVE và permission ACTIVE tương ứng. ADMIN không tự động bỏ qua kiểm tra permission. Nhân viên thông thường không thể tự gán role hoặc sửa permission, kể cả khi chỉ được cấp EMPLOYEE_ROLE_UPDATE. Tất cả route quản trị, menu, kho, nhập hàng, POS, order, payment và refund đều qua lớp authorization tập trung; Store/Employee CRUD yêu cầu permission tương ứng. JWT cũng kiểm tra lại employee ACTIVE và store ACTIVE ở mỗi request.
 
 | Endpoint | Permission |
 | --- | --- |

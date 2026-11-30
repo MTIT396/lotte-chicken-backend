@@ -15,6 +15,7 @@ import squid_team.project.lotte_chicken_backend.common.web.enumeration.ResponseC
 import squid_team.project.lotte_chicken_backend.common.web.response.ErrorObject;
 import squid_team.project.lotte_chicken_backend.common.web.response.ResponseApi;
 import squid_team.project.lotte_chicken_backend.filter.JwtFilter;
+import squid_team.project.lotte_chicken_backend.security.PermissionAuthorizationFilter;
 import tools.jackson.databind.ObjectMapper;
 
 
@@ -25,6 +26,7 @@ import tools.jackson.databind.ObjectMapper;
 public class SecurityConfig {
 
     private final JwtFilter jwtFilter;
+    private final PermissionAuthorizationFilter permissionAuthorizationFilter;
     private final ObjectMapper objectMapper;
 
     @Bean
@@ -45,6 +47,7 @@ public class SecurityConfig {
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+        http.addFilterAfter(permissionAuthorizationFilter, JwtFilter.class);
         return http.build();
     }
 
