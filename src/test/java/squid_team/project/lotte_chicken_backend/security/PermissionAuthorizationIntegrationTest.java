@@ -9,7 +9,9 @@ import org.springframework.test.web.servlet.*;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import squid_team.project.lotte_chicken_backend.util.JwtUtil;
+
 import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -22,9 +24,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.jpa.open-in-view=false", "spring.flyway.enabled=true", "spring.jpa.show-sql=false", "logging.level.FILTER-JWT=OFF"
 })
 class PermissionAuthorizationIntegrationTest {
-    @Autowired WebApplicationContext context;
-    @Autowired JdbcTemplate jdbc;
-    @Autowired JwtUtil jwt;
+    @Autowired
+    WebApplicationContext context;
+    @Autowired
+    JdbcTemplate jdbc;
+    @Autowired
+    JwtUtil jwt;
     MockMvc mvc;
     Long store, employee;
     String token;
@@ -41,8 +46,13 @@ class PermissionAuthorizationIntegrationTest {
         token = jwt.generateToken(jdbc.queryForObject("SELECT email FROM employees WHERE id=?", String.class, employee), 60000L);
     }
 
-    ResultActions requestGet(String path) throws Exception { return mvc.perform(get("/api/v1" + path).header("Authorization", "Bearer " + token)); }
-    void grant(String code) { jdbc.update("INSERT INTO role_permissions(role_id,permission_id) SELECT er.role_id,p.id FROM employee_roles er CROSS JOIN permissions p WHERE er.employee_id=? AND p.permission_code=?", employee, code); }
+    ResultActions requestGet(String path) throws Exception {
+        return mvc.perform(get("/api/v1" + path).header("Authorization", "Bearer " + token));
+    }
+
+    void grant(String code) {
+        jdbc.update("INSERT INTO role_permissions(role_id,permission_id) SELECT er.role_id,p.id FROM employee_roles er CROSS JOIN permissions p WHERE er.employee_id=? AND p.permission_code=?", employee, code);
+    }
 
     @Test
     void authenticatedUserWithoutPermissionGetsForbidden() throws Exception {
@@ -65,11 +75,11 @@ class PermissionAuthorizationIntegrationTest {
         grant("STORE_VIEW");
         requestGet("/stores").andExpect(status().isOk());
         mvc.perform(post("/api/v1/stores").header("Authorization", "Bearer " + token)
-                .contentType("application/json").content("{\"storeCode\":\"X\",\"name\":\"X\",\"address\":\"X\"}"))
+                        .contentType("application/json").content("{\"storeCode\":\"X\",\"name\":\"X\",\"address\":\"X\"}"))
                 .andExpect(status().isForbidden());
         grant("STORE_CREATE");
         mvc.perform(post("/api/v1/stores").header("Authorization", "Bearer " + token)
-                .contentType("application/json").content("{\"storeCode\":\"X-" + UUID.randomUUID().toString().substring(0, 6) + "\",\"name\":\"X\",\"address\":\"X\"}"))
+                        .contentType("application/json").content("{\"storeCode\":\"X-" + UUID.randomUUID().toString().substring(0, 6) + "\",\"name\":\"X\",\"address\":\"X\"}"))
                 .andExpect(status().isCreated());
     }
 

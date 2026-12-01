@@ -31,3 +31,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local/runtime secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+
+# Optional local Spring overrides
+src/main/resources/application-local.*
+src/main/resources/application-secrets.*

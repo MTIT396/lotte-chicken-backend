@@ -1,0 +1,14 @@
+# Only Maven inputs enter the Docker build context.
+**
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+src/main/resources/application-local.*
+src/main/resources/application-secrets.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks

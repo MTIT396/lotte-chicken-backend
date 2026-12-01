@@ -14,6 +14,8 @@
 	<name/>
 	<description/>
 	<url/>
+	<packaging>war</packaging>
+
 	<licenses>
 		<license/>
 	</licenses>

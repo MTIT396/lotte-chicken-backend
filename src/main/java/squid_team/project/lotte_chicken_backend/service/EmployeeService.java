@@ -25,7 +25,7 @@ public class EmployeeService {
     private final IEmployeeProcessor processor;
 
     public EmployeeDto getUserDataByEmail(String email) {
-        log.info("Get user data by email: {}", email);
+
         var data = provider.getUserDataByEmail(email);
         return mapper.toDto(data);
     }

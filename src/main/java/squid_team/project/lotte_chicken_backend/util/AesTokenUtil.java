@@ -34,7 +34,7 @@ public class AesTokenUtil {
         String decryptedData = new String(decryptedBytes, StandardCharsets.UTF_8);
         // Phân tích dữ liệu (fullname&email&timestamp)
         String[] parts = decryptedData.split("&");
-        log.info("{}", (Object) parts);
+
         if (parts.length != 3) {
             throw new RuntimeException("Invalid token format");
         }

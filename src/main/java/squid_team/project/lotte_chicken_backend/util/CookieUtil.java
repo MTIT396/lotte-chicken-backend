@@ -22,12 +22,12 @@ public class CookieUtil {
                 .path(path)
                 .maxAge(Duration.ofSeconds(maxAgeSeconds))
                 .build();
-        log.info("createHttpOnlyCookie: {}", cookie);
+
         response.setHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
 
     public static Optional<String> getCookieValue(HttpServletRequest request, String name) {
-        log.info("getCookieValue: {}", (Object) request.getCookies());
+
         if (request.getCookies() == null) return Optional.empty();
 
         return Arrays.stream(request.getCookies())

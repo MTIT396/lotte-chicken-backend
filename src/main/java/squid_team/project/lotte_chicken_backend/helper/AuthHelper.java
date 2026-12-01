@@ -18,7 +18,7 @@ public class AuthHelper {
     public EmployeeDto getEmployee() {
         var principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         var employeeData = ParseObject.parse(principal, EmployeeDto.class);
-        log.info("Get employee: {}", employeeData);
+
         if (employeeData.getStatus() == EmployeeStatus.INACTIVE || employeeData.getStatus() == EmployeeStatus.SUSPENDED) {
             throw new AuthenticationFailedException("Employee is not active.");
         }

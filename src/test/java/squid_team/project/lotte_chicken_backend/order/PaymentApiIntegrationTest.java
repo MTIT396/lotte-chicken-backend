@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 import squid_team.project.lotte_chicken_backend.util.JwtUtil;
 import tools.jackson.databind.ObjectMapper;
+
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -28,11 +29,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 class PaymentApiIntegrationTest {
-    @Autowired WebApplicationContext context;
-    @Autowired JdbcTemplate jdbc;
-    @Autowired JwtUtil jwt;
-    @Autowired ObjectMapper mapper;
-    @Autowired jakarta.persistence.EntityManager em;
+    @Autowired
+    WebApplicationContext context;
+    @Autowired
+    JdbcTemplate jdbc;
+    @Autowired
+    JwtUtil jwt;
+    @Autowired
+    ObjectMapper mapper;
+    @Autowired
+    jakarta.persistence.EntityManager em;
     MockMvc mvc;
     String token;
     Long store, employee, item, method;
@@ -124,7 +130,8 @@ class PaymentApiIntegrationTest {
 
     @Test
     void cannotEditOrCancelOrderWithPendingPayment() throws Exception {
-        long order = order(); payment(order);
+        long order = order();
+        payment(order);
         call("POST", "/orders/" + order + "/items", "{\"menuItemId\":" + item + ",\"quantity\":1}", null).andExpect(status().isConflict());
     }
 
@@ -147,14 +154,16 @@ class PaymentApiIntegrationTest {
     @Test
     void legacyCheckoutWritesLedgerAndDoesNotDoubleCollect() throws Exception {
         long order = order();
-        for (int i = 0; i < 2; i++) call("POST", "/orders/" + order + "/pay", "{\"cashReceived\":100000}", null).andExpect(status().isOk());
+        for (int i = 0; i < 2; i++)
+            call("POST", "/orders/" + order + "/pay", "{\"cashReceived\":100000}", null).andExpect(status().isOk());
         assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM payments WHERE order_id=? AND status='SUCCESS'", Integer.class, order));
         assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM preparation_tasks t JOIN order_items i ON i.id=t.order_item_id WHERE i.order_id=?", Integer.class, order));
     }
 
     @Test
     void refundBeforeKitchenCancelsTasksAndRetainsGrossPayment() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         long refund = refund(payment, "70000", "refund-1");
         String success = "{\"status\":\"SUCCESS\"}";
         call("PATCH", "/refunds/" + refund + "/status", success, null).andExpect(status().isOk());
@@ -170,14 +179,16 @@ class PaymentApiIntegrationTest {
 
     @Test
     void pendingRefundBlocksKitchen() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         refund(payment, "70000", "refund-1");
         call("PATCH", "/kitchen/tasks/" + task(order) + "/start", null, null).andExpect(status().isConflict());
     }
 
     @Test
     void cancellingPendingRefundReleasesKitchen() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         long refund = refund(payment, "70000", "refund-1");
         call("PATCH", "/refunds/" + refund + "/status", "{\"status\":\"CANCELLED\",\"note\":\"Customer keeps order\"}", null).andExpect(status().isOk());
         call("PATCH", "/kitchen/tasks/" + task(order) + "/start", null, null).andExpect(status().isOk());
@@ -185,7 +196,9 @@ class PaymentApiIntegrationTest {
 
     @Test
     void partialRefundOnCompletedOrderKeepsProductionAndFinancialHistory() throws Exception {
-        long order = order(), payment = payment(order); collect(payment); complete(order);
+        long order = order(), payment = payment(order);
+        collect(payment);
+        complete(order);
         long refund = refund(payment, "20000", "refund-1");
         call("PATCH", "/refunds/" + refund + "/status", "{\"status\":\"SUCCESS\"}", null).andExpect(status().isOk());
         call("GET", "/orders/" + order, null, null).andExpect(jsonPath("$.data.status").value("COMPLETED"))
@@ -199,14 +212,18 @@ class PaymentApiIntegrationTest {
 
     @Test
     void pendingRefundsReserveMoneyAgainstOverRefund() throws Exception {
-        long order = order(), payment = payment(order); collect(payment); complete(order);
+        long order = order(), payment = payment(order);
+        collect(payment);
+        complete(order);
         refund(payment, "50000", "refund-1");
         call("POST", "/refunds", "{\"paymentId\":" + payment + ",\"amount\":30000,\"reason\":\"Other\"}", "refund-2").andExpect(status().isConflict());
     }
 
     @Test
     void failedRefundReleasesReservationAndRetryUsesNewKey() throws Exception {
-        long order = order(), payment = payment(order); collect(payment); complete(order);
+        long order = order(), payment = payment(order);
+        collect(payment);
+        complete(order);
         long refund = refund(payment, "70000", "refund-1");
         call("PATCH", "/refunds/" + refund + "/status", "{\"status\":\"FAILED\",\"note\":\"Customer absent\"}", null).andExpect(status().isOk());
         long retry = refund(payment, "70000", "refund-2");
@@ -215,7 +232,8 @@ class PaymentApiIntegrationTest {
 
     @Test
     void refundKeyReplayDoesNotReserveTwice() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         long first = refund(payment, "70000", "refund-1");
         assertEquals(first, refund(payment, "70000", "refund-1"));
         call("GET", "/payments/" + payment, null, null).andExpect(jsonPath("$.data.pendingRefundAmount").value(70000));
@@ -223,13 +241,15 @@ class PaymentApiIntegrationTest {
 
     @Test
     void partialRefundBeforeKitchenIsRejected() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         call("POST", "/refunds", "{\"paymentId\":" + payment + ",\"amount\":20000,\"reason\":\"Partial\"}", "refund-1").andExpect(status().isConflict());
     }
 
     @Test
     void refundDuringPreparationIsRejected() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         call("PATCH", "/kitchen/tasks/" + task(order) + "/start", null, null).andExpect(status().isOk());
         call("POST", "/refunds", "{\"paymentId\":" + payment + ",\"amount\":70000,\"reason\":\"Full\"}", "refund-1").andExpect(status().isConflict());
     }
@@ -258,9 +278,11 @@ class PaymentApiIntegrationTest {
 
     @Test
     void paymentAndRefundAreScopedToAuthenticatedBranch() throws Exception {
-        long order = order(), payment = payment(order); collect(payment);
+        long order = order(), payment = payment(order);
+        collect(payment);
         long refund = refund(payment, "70000", "refund-1");
-        em.flush(); em.clear();
+        em.flush();
+        em.clear();
         jdbc.update("INSERT INTO stores(id,store_code,name,address) VALUES (-3002,'PAY-OTHER','Other','Other')");
         jdbc.update("UPDATE employees SET store_id=-3002 WHERE id=?", employee);
         call("GET", "/payments/" + payment, null, null).andExpect(status().isNotFound());

@@ -16,7 +16,7 @@ Giữ luồng hiện tại: controller/process → service → service/provider/
 
 ## Chạy ứng dụng
 
-Cấu hình PostgreSQL qua SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME và SPRING_DATASOURCE_PASSWORD rồi chạy:
+Cấu hình PostgreSQL qua DB_URL, DB_USERNAME, DB_PASSWORD (hoặc SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD), cùng LOTTE_PRIVATE_KEY và LOTTE_JWT_SECRET_KEY rồi chạy. Xem [hướng dẫn Docker và cấu hình secret](DEPLOYMENT.md); các integration test bật database cũng cần hai biến secret này.
 
 ~~~powershell
 mvn spring-boot:run
@@ -26,7 +26,7 @@ Flyway chạy V9 (status, audit, index unique không phân biệt hoa thường)
 
 ## Xác thực và phân quyền
 
-Dự án chưa có login/JWT nên API dùng HTTP Basic stateless với email và mật khẩu BCrypt của employee trong database. Khi triển khai, phục vụ qua HTTPS. Mỗi request đọc lại employee, chi nhánh, role và permission; employee/chi nhánh phải ACTIVE. Role/permission INACTIVE không cấp quyền. Không có tài khoản hoặc mật khẩu quản trị mặc định.
+API dùng JWT Bearer; đăng nhập qua /api/v1/auth/sign-in bằng email và mật khẩu của employee trong database. Khi triển khai, phục vụ qua HTTPS. Mỗi request đọc lại employee, chi nhánh, role và permission; employee/chi nhánh phải ACTIVE. Role/permission INACTIVE không cấp quyền. Migration V18 vô hiệu hóa tài khoản quản trị seed nếu vẫn dùng hash mật khẩu công khai; cần đặt mật khẩu riêng trước khi kích hoạt.
 
 Khởi tạo quản trị viên đầu tiên bằng quy trình vận hành database: tạo store và employee có password BCrypt hợp lệ, trạng thái ACTIVE, rồi gán role ADMIN đã seed. Với một employee đã tồn tại, quản trị database có thể chạy câu lệnh sau bằng tham số psql (thay employee_id bằng ID đã được xác minh):
 

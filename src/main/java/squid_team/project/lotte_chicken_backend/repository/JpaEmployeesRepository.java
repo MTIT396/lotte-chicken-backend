@@ -14,16 +14,17 @@ import java.util.Optional;
 @Repository
 public interface JpaEmployeesRepository extends JpaRepository<JpaEmployee, Long>, org.springframework.data.jpa.repository.JpaSpecificationExecutor<JpaEmployee> {
     @Query("""
-           select case when count(e) > 0 then true else false end
-           from JpaEmployee e join e.roles r join r.permissions p
-           where e.id = :employeeId and e.status = :employeeStatus
-             and r.status = :activeStatus and p.status = :activeStatus
-             and p.permissionCode = :permission
-           """)
+            select case when count(e) > 0 then true else false end
+            from JpaEmployee e join e.roles r join r.permissions p
+            where e.id = :employeeId and e.status = :employeeStatus
+              and r.status = :activeStatus and p.status = :activeStatus
+              and p.permissionCode = :permission
+            """)
     boolean hasActivePermission(@Param("employeeId") Long employeeId,
                                 @Param("employeeStatus") EmployeeStatus employeeStatus,
                                 @Param("activeStatus") squid_team.project.lotte_chicken_backend.repository.model.enumeration.GeneralStatus activeStatus,
                                 @Param("permission") String permission);
+
     @Query("SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END FROM JpaEmployee e WHERE UPPER(e.employeeCode) = UPPER(:employeeCode)")
     boolean existsEmployeeCodeIgnoreCase(@Param("employeeCode") String employeeCode);
 

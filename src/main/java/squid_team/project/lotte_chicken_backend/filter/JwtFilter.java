@@ -53,7 +53,7 @@ public class JwtFilter extends OncePerRequestFilter {
     }
 
     private String extractToken(String authorizationHeader) {
-        log.info("Authorization header: {}", authorizationHeader);
+
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
             return authorizationHeader.substring("Bearer ".length());
         }
